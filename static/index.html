@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林智巡 · 森林健康监测</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">林</div><div><b>林智巡</b><small>FORESTRY AI ASSISTANT</small></div></div>
+  <div class="side-label">工作空间</div>
+  <button class="nav active" data-view="overview"><span>◈</span> 工作台</button>
+  <button class="nav" data-view="chat"><span>✳</span> 林学智能问答</button>
+  <button class="nav" data-view="health"><span>⌁</span> 林木健康助手</button>
+  <button class="nav" data-view="knowledge"><span>▤</span> 专业知识库</button>
+  <button class="nav" data-view="study"><span>◫</span> 学习与报告</button>
+  <div class="sidebar-bottom"><div class="status-dot"></div><div><b>本地服务运行中</b><small id="modeStatus">知识库模式</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">FORESTRY INTELLIGENCE</span><h1 id="pageTitle">工作台</h1></div><div class="top-actions"><span class="pill"><i></i> 系统就绪</span><button class="avatar" title="林学学习助手">林</button></div></header>
+
+<section class="view active" id="view-overview">
+  <div class="hero"><div class="hero-copy"><span class="hero-tag">AI × FORESTRY</span><h2>让林学知识<br><em>更清晰、更智能</em></h2><p>面向林学学习与森林监测的智能辅助平台。连接专业知识、问题分析与学习实践。</p><button class="primary" onclick="showView('chat')">开始智能问答 <b>→</b></button></div><div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="tree-line">♧</div><div class="hero-caption">FOREST · DATA · INTELLIGENCE</div></div></div>
+  <div class="section-head"><div><span class="eyebrow">CAPABILITIES</span><h3>专业工作空间</h3></div><span class="muted">为林学学习场景设计</span></div>
+  <div class="feature-grid">
+    <button class="feature-card" onclick="showView('chat')"><div class="feature-icon green">✳</div><h4>林学智能问答</h4><p>围绕树木学、森林培育、森林保护等主题进行连续问答。</p><span>进入问答 →</span></button>
+    <button class="feature-card" onclick="showView('health')"><div class="feature-icon amber">⌁</div><h4>林木健康助手</h4><p>整理症状、环境与发生情况，生成待核查方向和调查清单。</p><span>开始分析 →</span></button>
+    <button class="feature-card" onclick="showView('knowledge')"><div class="feature-icon blue">▤</div><h4>专业知识库</h4><p>浏览结构化林学知识条目，按关键词检索与查看来源。</p><span>浏览知识 →</span></button>
+    <button class="feature-card" onclick="showView('study')"><div class="feature-icon violet">◫</div><h4>学习与报告</h4><p>把观察记录整理成规范文本，辅助课程复习和实践记录。</p><span>生成报告 →</span></button>
+  </div>
+  <div class="bottom-grid"><div class="panel"><div class="panel-title"><div><span class="eyebrow">QUICK START</span><h3>试试这些问题</h3></div><span class="tiny-badge">推荐</span></div><div class="quick-list">
+    <button onclick="askExample('森林遥感技术可以用于哪些监测任务？')">森林遥感技术可以用于哪些监测任务？ <b>↗</b></button>
+    <button onclick="askExample('树木叶片发黄，初步调查应该记录哪些信息？')">树木叶片发黄，初步调查应该记录哪些信息？ <b>↗</b></button>
+    <button onclick="askExample('森林资源调查常见指标有哪些？')">森林资源调查常见指标有哪些？ <b>↗</b></button>
+  </div></div><div class="panel insight"><span class="eyebrow">SYSTEM OVERVIEW</span><h3>知识驱动 · 人机协同</h3><p>系统优先检索本地林学知识库；配置兼容大模型接口后，可增强自然语言理解与生成能力。</p><div class="mini-stats"><div><b id="kbCount">12</b><small>知识条目</small></div><div><b>4</b><small>业务模块</small></div><div><b>2</b><small>运行模式</small></div></div></div></div>
+</section>
+
+<section class="view" id="view-chat">
+  <div class="chat-layout"><div class="chat-main panel"><div class="chat-heading"><div class="feature-icon green">✳</div><div><h3>林学智能问答</h3><p>从专业知识出发，辅助理解林学问题</p></div><span class="tiny-badge" id="chatMode">本地知识库模式</span></div>
+    <div class="chat-messages" id="messages"><div class="welcome"><div class="welcome-mark">林</div><h2>你好，我是林智巡</h2><p>你可以向我咨询树木学、森林培育、森林保护、森林资源调查与林业遥感等问题。</p><div class="suggestions"><button onclick="askExample('森林生态系统有哪些主要功能？')">森林生态系统有哪些主要功能？</button><button onclick="askExample('计算机视觉如何辅助叶片图像分析？')">AI如何辅助叶片图像分析？</button><button onclick="askExample('森林资源调查需要记录哪些指标？')">森林资源调查指标</button></div></div></div>
+    <div class="composer"><textarea id="question" rows="2" placeholder="输入你的林学问题…（Enter发送，Shift+Enter换行）"></textarea><button class="send" id="sendBtn">发送 ↑</button><div class="composer-note">AI回答仅供学习参考；涉及诊断与经营决策请核验专业资料。</div></div>
+  </div><aside class="chat-aside panel"><span class="eyebrow">TOPICS</span><h3>你可以问我</h3><div class="topic">🌱 树木学与植物识别</div><div class="topic">🌳 森林培育与经营</div><div class="topic">🪲 森林保护与病虫害</div><div class="topic">🛰️ 遥感与智能监测</div><div class="topic">🌏 森林生态与保护</div><div class="aside-note"><b>回答机制</b><p>本地模式：知识检索 + 规则辅助。增强模式：连接外部大模型，并结合知识库上下文。</p></div></aside></div>
+</section>
+
+<section class="view" id="view-health">
+  <div class="section-head"><div><span class="eyebrow">FIELD OBSERVATION</span><h3>林木健康辅助分析</h3><p class="muted">把现场观察转化为结构化记录与后续调查线索</p></div><span class="tiny-badge">辅助筛查</span></div>
+  <div class="health-layout"><div class="panel form-panel"><div class="panel-title"><h3>观察信息录入</h3><span class="muted">带 * 为必填</span></div>
+    <label>树种 / 植物名称<input id="tree" placeholder="例如：马尾松、樟树；不确定可填未知"></label>
+    <label>所在地区 / 生境<input id="region" placeholder="例如：河南信阳，校园绿地"></label>
+    <label>主要症状描述 *<textarea id="symptom" rows="3" placeholder="例如：部分叶片出现褐色斑点，主要集中在下部枝条…"></textarea></label>
+    <div class="two"><label>受影响部位<select id="part"><option>叶片</option><option>枝条</option><option>树干</option><option>根部或根颈</option><option>整株</option><option>不确定</option></select></label><label>分布情况<select id="distribution"><option>单株局部</option><option>多株零散</option><option>成片发生</option><option>暂不清楚</option></select></label></div>
+    <label>环境与近期管理情况<input id="environment" placeholder="例如：近期持续少雨、土壤偏干、无施药记录"></label>
+    <label>持续时间<input id="duration" placeholder="例如：约一周，近期逐渐加重"></label>
+    <button class="primary wide" id="analyzeBtn">生成初步观察分析 <b>→</b></button>
+    <p class="disclaimer">提示：本模块依据文本特征整理可能的调查方向，不具备图像诊断或病原鉴定能力。</p>
+  </div><div class="panel result-panel"><div class="panel-title"><h3>分析结果</h3><span class="tiny-badge">待核查线索</span></div><div id="healthResult" class="empty-result"><div class="empty-icon">⌁</div><h4>等待填写观察信息</h4><p>提交后将在这里生成可能方向、现场调查建议和风险提示。</p></div></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <div class="section-head"><div><span class="eyebrow">FORESTRY KNOWLEDGE BASE</span><h3>专业知识库</h3><p class="muted">结构化知识条目 · 关键词检索 · 来源可追溯</p></div><span class="tiny-badge" id="knowledgeTotal">12 条目</span></div>
+  <div class="panel knowledge-panel"><div class="searchbar"><span>⌕</span><input id="kbSearch" placeholder="搜索知识主题、关键词…"><button id="clearSearch">清除</button></div><div class="category-tabs" id="categoryTabs"><button class="selected" data-cat="全部">全部</button><button data-cat="森林生态">森林生态</button><button data-cat="森林培育">森林培育</button><button data-cat="森林保护">森林保护</button><button data-cat="森林资源调查">资源调查</button><button data-cat="遥感与信息技术">遥感技术</button><button data-cat="人工智能">人工智能</button><button data-cat="树木学">树木学</button></div><div id="kbList" class="kb-list"></div></div>
+</section>
+
+<section class="view" id="view-study">
+  <div class="section-head"><div><span class="eyebrow">LEARNING WORKSPACE</span><h3>学习与报告</h3><p class="muted">将林木观察信息整理为可保存的结构化记录</p></div></div>
+  <div class="study-grid"><div class="panel"><div class="panel-title"><h3>报告生成器</h3><span class="tiny-badge">本地生成</span></div><p class="muted">在“林木健康助手”填写信息并完成分析后，可在此生成观察报告。</p><button class="primary" id="makeReport">生成最近一次观察报告 →</button><div id="reportArea" class="report-area"><div class="empty-result"><div class="empty-icon">▤</div><h4>暂无报告</h4><p>完成一次观察分析后即可生成报告。</p></div></div></div><div class="panel tips-panel"><span class="eyebrow">FIELD NOTES</span><h3>规范记录建议</h3><ul><li>记录调查日期、地点和调查人员。</li><li>同时拍摄整株、枝条、叶片正反面。</li><li>描述症状分布，不要只写“长得不好”。</li><li>保留天气、土壤和管理措施记录。</li><li>将推测与已确认事实分开记录。</li></ul><div class="aside-note"><b>专业提醒</b><p>疑似病虫害应结合现场症状、病原或虫体证据及必要的实验室鉴定，不宜仅凭外观判断。</p></div></div></div>
+</section>
+<footer>林智巡 Forestry Intelligence <span>学习辅助工具 · 非专业诊断系统</span></footer>
+</main></div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script></body></html>

@@ -1,0 +1,16 @@
+{
+  "app_name": "林智助手",
+  "app_subtitle": "面向林学学习与森林监测的 AI 辅助系统",
+  "version": "1.0.0",
+  "llm": {
+    "enabled_by_default": false,
+    "base_url_env": "LINZHI_API_BASE",
+    "api_key_env": "LINZHI_API_KEY",
+    "model_env": "LINZHI_MODEL",
+    "default_model": "gpt-4o-mini",
+    "note": "可选 OpenAI 兼容接口；未配置时运行本地知识库检索与规则辅助模式。"
+  },
+  "safety": {
+    "diagnosis_disclaimer": "本系统仅提供学习和初步观察线索，不构成病虫害确诊或防治处方。重要情况请联系当地林业技术人员现场核查。"
+  }
+}
